@@ -5,13 +5,13 @@
 (def map-width 40)
 (def map-height 40)
 
-(def ^:private opposite-direction
+(def opposite-direction
   {:up    :down
    :right :left
    :down  :up
    :left  :right})
 
-(def ^:private direction-vector
+(def direction-vector
   {:up    [0 -1]
    :right [1  0]
    :down  [0  1]
@@ -106,7 +106,8 @@
       :food (-> moved
                 (assoc :food (rand-food (:snake moved))
                        :score (inc (:score game)))
-                (assoc :snake (grow-snake (:snake moved))))
+                (assoc :snake (grow-snake (:snake moved)))
+                (emit-event :grown))
       :self (emit-event game :game-over)
       :wall (emit-event game :game-over)
       moved)))

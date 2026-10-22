@@ -84,7 +84,7 @@
       (draw-rect ctx food :food))
     (draw-hud ctx game)
     (case state
-      :ready (draw-center-text ctx "按方向键开始！" 0)
+      :ready (show-pause-text ctx)
       :paused (show-pause-text ctx)
       :game-over (show-pause-text ctx)
       nil)))
