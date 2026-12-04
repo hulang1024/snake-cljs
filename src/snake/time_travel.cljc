@@ -47,5 +47,5 @@
     {:game (nth (::history machine) (::time machine))
      :tm (-> (assoc machine
                     ::history (subvec (::history machine) 0 (inc (::time machine))))
-             (assoc ::time (dec (count (:history machine)))))}
+             (assoc ::time (dec (count (::history machine)))))}
     {:tm machine}))
